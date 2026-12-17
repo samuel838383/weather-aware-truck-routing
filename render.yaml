@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: routeshield-api
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt && python manage.py collectstatic --noinput
+    startCommand: gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --timeout 60
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: CORS_ALLOW_ALL_ORIGINS
+        value: "true"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
